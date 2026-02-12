@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🚀 AI UI Generator – Incremental Multi-Agent UI Builder
+An AI-powered system that converts natural language instructions into structured UI layouts and React component code, supporting incremental refinement.
+This project demonstrates a multi-agent architecture with structured JSON planning and dynamic UI rendering.
 
-## Getting Started
+# 📌 1. Architecture Overview
 
-First, run the development server:
+The system follows a **two-agent architecture** with a clear separation of responsibilities:
+User Input  
+→ Planner Agent (JSON UI Plan)  
+→ Generator Agent (React Code)  
+→ Live Preview Rendering  
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+# High-Level Flow
+1. User enters natural language instruction.
+2. Planner Agent converts input into structured JSON layout.
+3. Generator Agent converts JSON into valid React component code.
+4. Live Preview dynamically renders components from JSON.
+5. For incremental updates, the previous plan is passed back to the Planner Agent.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+This separation ensures:
+- Structured output control
+- Incremental UI modification
+- Better prompt reliability
+- Clear system responsibilities
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+# 🧠 2. Agent Design & Prompts
+ 2.1 Planner Agent
+ Responsibility:
+- Convert user input into structured JSON
+- Preserve existing components during modification
+- Restrict output to allowed components
+- Return valid JSON only
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+# Key Prompt Constraints:
+- Output ONLY valid JSON
+- No markdown
+- No explanations
+- Preserve existing components if previous plan exists
+- Modify only necessary parts
 
-## Learn More
+# Example Planner Output:
+```json
+{
+  "layout": "dashboard",
+  "components": [
+    { "type": "Navbar", "props": { "title": "Dashboard" } },
+    { "type": "Card", "props": {} },
+    { "type": "Card", "props": {} }
+  ]
+}
 
-To learn more about Next.js, take a look at the following resources:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
